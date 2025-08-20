@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Services - SparkleClean</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#57b5e7',secondary:'#8dd3c7'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" />
+    <style>
+        :where([class^="ri-"])::before { content: "\f3c2"; }
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            z-index: 50;
+        }
+        .dropdown-trigger:hover .dropdown {
+            display: block;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #57b5e7;
+        }
+        .custom-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #d1d5db;
+            border-radius: 4px;
+            background-color: white;
+            cursor: pointer;
+            position: relative;
+        }
+        .custom-checkbox:checked {
+            background-color: #57b5e7;
+            border-color: #57b5e7;
+        }
+        .custom-checkbox:checked::after {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 2px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1),
+                0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-white">
+   <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+<a href="#">
+    <img src="IMG_3749.PNG" alt="Sparklino Solution Logo" class="h-auto w-32">
+</a>
+            
+            <nav class="hidden md:flex items-center space-x-6">
+                <a href="index.html" class="text-gray-800 hover:text-primary font-medium transition-colors">Home</a>
+                
+                <div class="relative dropdown-trigger">
+                    <button class="flex items-center text-gray-800 hover:text-primary font-medium transition-colors">
+                        About
+                        <span class="w-5 h-5 flex items-center justify-center ml-1">
+                            <i class="ri-arrow-down-s-line"></i>
+                        </span>
+                    </button>
+                    <div class="dropdown bg-white shadow-lg rounded-md py-2 w-48">
+                        <a href="about us1.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">About Us</a>
+                        <a href="why-choose-us1.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Why Choose Us</a>
+                    </div>
+                </div>
+                
+                <a href="services1.html" class="text-gray-800 hover:text-primary font-medium transition-colors">Services</a>
+                <a href="contact1.html" class="text-gray-800 hover:text-primary font-medium transition-colors">Contact</a>
+                <a href="blog1.html" class="text-gray-800 hover:text-primary font-medium transition-colors">Blog</a>
+            </nav>
+            
+            <a href="https://wa.me/447542591084" class="bg-primary text-white px-6 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap">Book Online</a>
+            
+            <button class="md:hidden w-10 h-10 flex items-center justify-center text-gray-700" id="mobile-menu-button">
+                <i class="ri-menu-line text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-white shadow-lg absolute w-full left-0 top-full z-50" id="mobile-menu">
+            <div class="container mx-auto px-4 py-3">
+                <div class="flex flex-col space-y-3">
+                    <a href="index.html" class="text-gray-800 hover:text-primary font-medium py-2 transition-colors">Home</a>
+                    <div class="relative">
+                        <button class="flex items-center text-gray-800 hover:text-primary font-medium py-2 transition-colors w-full justify-between" id="mobile-about-button">
+                            About
+                            <span class="w-5 h-5 flex items-center justify-center">
+                                <i class="ri-arrow-down-s-line"></i>
+                            </span>
+                        </button>
+                        <div class="hidden bg-gray-50 rounded-md py-2 pl-4 mt-1" id="mobile-about-dropdown">
+                            <a href="about us1.html" class="block py-2 text-gray-700 hover:text-primary">About Us</a>
+                            <a href="why-choose-us1.html" class="block py-2 text-gray-700 hover:text-primary">Why Choose Us</a>
+                        </div>
+                    </div>
+                    <a href="services1.html" class="text-gray-800 hover:text-primary font-medium py-2 transition-colors">Services</a>
+                    <a href="contact1.html" class="text-gray-800 hover:text-primary font-medium py-2 transition-colors">Contact</a>
+                    <a href="blog1.html" class="text-gray-800 hover:text-primary font-medium py-2 transition-colors">Blog</a>
+                    <a href="https://wa.me/447542591084" class="bg-primary text-white px-6 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-colors text-center mt-2">Book Online</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+   <!-- Detailed Services Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Our Clearning Services</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Explore our comprehensive cleaning services designed to meet all your needs.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Residential Cleaning -->
+                <div id="residential" class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=clean%20modern%20living%20room%20with%20natural%20light%2C%20spotless%20surfaces%2C%20organized%20furniture%2C%20vacuum%20lines%20on%20carpet%2C%20dust-free%20environment%2C%20fresh%20and%20airy%20atmosphere%2C%20high-end%20residential%20interior&width=600&height=400&seq=3&orientation=landscape" alt="Residential Cleaning" class="w-full h-full object-cover object-top">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 flex items-center justify-center text-primary mr-2">
+                                <i class="ri-home-4-line text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900">Residential Cleaning</h3>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <p class="text-gray-600 mb-3">Our comprehensive home cleaning service includes:</p>
+                            <ul class="space-y-2">
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Dusting all surfaces and furniture</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Vacuuming and mopping all floors</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Bathroom and kitchen deep cleaning</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Bed making and linen changing</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Interior window cleaning</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="flex justify-between items-center mb-4">
+                            
+                        </div>
+                        
+                        <a href="https://wa.me/447542591084" class="block bg-primary text-white text-center px-6 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Commercial Cleaning -->
+                <div id="commercial" class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=clean%20modern%20office%20space%20with%20organized%20desks%2C%20spotless%20floors%2C%20clean%20windows%2C%20professional%20business%20environment%2C%20bright%20and%20airy%20office%20space%2C%20corporate%20cleaning%2C%20minimalist%20office%20design&width=600&height=400&seq=4&orientation=landscape" alt="Commercial Cleaning" class="w-full h-full object-cover object-top">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 flex items-center justify-center text-primary mr-2">
+                                <i class="ri-building-line text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900">Commercial Cleaning</h3>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <p class="text-gray-600 mb-3">Our professional office cleaning includes:</p>
+                            <ul class="space-y-2">
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Reception and common area cleaning</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Workspace and desk sanitizing</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Restroom cleaning and restocking</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Kitchen and break room maintenance</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Floor care (vacuuming/mopping)</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="flex justify-between items-center mb-4">
+                           
+                        </div>
+                        
+                        <a href="https://wa.me/447542591084" class="block bg-primary text-white text-center px-6 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Deep Cleaning -->
+                <div id="deep-cleaning" class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=detailed%20cleaning%20of%20kitchen%20with%20professional%20equipment%2C%20deep%20cleaning%20bathroom%20tiles%20and%20fixtures%2C%20thorough%20cleaning%20of%20hard-to-reach%20areas%2C%20spotless%20surfaces%2C%20organized%20space%2C%20detailed%20cleaning%20process&width=600&height=400&seq=5&orientation=landscape" alt="Deep Cleaning" class="w-full h-full object-cover object-top">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 flex items-center justify-center text-primary mr-2">
+                                <i class="ri-brush-line text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900">Deep Cleaning</h3>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <p class="text-gray-600 mb-3">Our thorough deep cleaning includes:</p>
+                            <ul class="space-y-2">
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">All standard cleaning services</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Inside cabinet and drawer cleaning</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Baseboards and door frame cleaning</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Appliance deep cleaning</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Ceiling fan and light fixture dusting</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="flex justify-between items-center mb-4">
+                            
+                        </div>
+                        
+                        <a href="https://wa.me/447542591084" class="block bg-primary text-white text-center px-6 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Move-in/Move-out Cleaning -->
+                <div id="move-cleaning" class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=empty%20apartment%20being%20cleaned%20thoroughly%2C%20move-in%20cleaning%20service%2C%20spotless%20empty%20rooms%2C%20cleaning%20of%20cabinets%20and%20appliances%2C%20detailed%20cleaning%20of%20empty%20space%2C%20preparing%20home%20for%20new%20residents&width=600&height=400&seq=6&orientation=landscape" alt="Move-in/Move-out Cleaning" class="w-full h-full object-cover object-top">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 flex items-center justify-center text-primary mr-2">
+                                <i class="ri-truck-line text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900">Move-in/Move-out</h3>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <p class="text-gray-600 mb-3">Our move-in/move-out cleaning includes:</p>
+                            <ul class="space-y-2">
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Deep cleaning of all rooms</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Inside and outside cabinet cleaning</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Appliance cleaning</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Window sill and track cleaning</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Baseboard and door frame cleaning</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="flex justify-between items-center mb-4">
+                            
+                        </div>
+                        
+                        <a href="https://wa.me/447542591084" class="block bg-primary text-white text-center px-6 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Eco-friendly Cleaning -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=eco-friendly%20cleaning%20products%20and%20equipment%2C%20natural%20cleaning%20solutions%2C%20green%20cleaning%20supplies%2C%20environmentally%20friendly%20cleaning%20service%2C%20sustainable%20cleaning%20products%2C%20plant-based%20cleaners&width=600&height=400&seq=7&orientation=landscape" alt="Eco-friendly Cleaning" class="w-full h-full object-cover object-top">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 flex items-center justify-center text-primary mr-2">
+                                <i class="ri-leaf-line text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900">Eco-friendly Cleaning</h3>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <p class="text-gray-600 mb-3">Our green cleaning approach includes:</p>
+                            <ul class="space-y-2">
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Plant-based cleaning solutions</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Microfiber cloths to reduce waste</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">HEPA filter vacuums</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Non-toxic disinfectants</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Sustainable cleaning practices</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="flex justify-between items-center mb-4">
+                            
+                        </div>
+                        
+                        <a href="https://wa.me/447542591084" class="block bg-primary text-white text-center px-6 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Hourly/One-Time/Scheduled -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=calendar%20with%20cleaning%20schedule%2C%20organized%20cleaning%20plan%2C%20regular%20cleaning%20service%2C%20scheduled%20home%20maintenance%2C%20recurring%20cleaning%20service%2C%20professional%20cleaning%20calendar&width=600&height=400&seq=8&orientation=landscape" alt="Cleaning Plans" class="w-full h-full object-cover object-top">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 flex items-center justify-center text-primary mr-2">
+                                <i class="ri-calendar-check-line text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900">Cleaning Plans</h3>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <p class="text-gray-600 mb-3">Choose from our flexible cleaning plans:</p>
+                            <ul class="space-y-2">
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Hourly cleaning (minimum 2 hours)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">One-time cleaning service</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Weekly cleaning (save 15%)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Bi-weekly cleaning (save 10%)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5">
+                                        <i class="ri-check-line"></i>
+                                    </div>
+                                    <span class="text-gray-600">Monthly cleaning (save 5%)</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        
+                        </div>
+                        
+                        <a href="https://wa.me/447542591084" class="block bg-primary text-white text-center px-6 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <a href="#" class="text-3xl font-['Pacifico'] text-white mb-4 block">SparkleClean</a>
+                    <p class="text-gray-400 mb-6">Professional cleaning services for homes and businesses. Quality, reliability, and customer satisfaction guaranteed.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://wa.me/447542591084" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-primary transition-colors">
+                            <i class="ri-facebook-fill"></i>
+                        </a>
+                        <a href="https://www.instagram.com/sparklingcleaning2025?igsh=ZTI4ODBkMHRsYWtp&utm_source=qr" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-primary transition-colors">
+                            <i class="ri-instagram-line"></i>
+                        </a>
+                        <a href="https://wa.me/447542591084" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-primary transition-colors">
+                            <i class="ri-twitter-x-line"></i>
+                        </a>
+                        <a href="https://wa.me/447542591084" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-primary transition-colors">
+                            <i class="ri-linkedin-fill"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#blog" class="text-gray-400 hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="#book-now" class="text-gray-400 hover:text-white transition-colors">Book Online</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Services</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#residential" class="text-gray-400 hover:text-white transition-colors">Residential Cleaning</a></li>
+                        <li><a href="#commercial" class="text-gray-400 hover:text-white transition-colors">Commercial Cleaning</a></li>
+                        <li><a href="#deep-cleaning" class="text-gray-400 hover:text-white transition-colors">Deep Cleaning</a></li>
+                        <li><a href="#move-cleaning" class="text-gray-400 hover:text-white transition-colors">Move-in/Move-out Cleaning</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Eco-friendly Cleaning</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Recurring Cleaning Plans</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Newsletter</h3>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for cleaning tips and exclusive offers.</p>
+                    <form class="mb-4">
+                        <div class="flex">
+                            <input type="email" placeholder="Your email address" class="w-full px-4 py-2 rounded-l border-none focus:outline-none text-gray-900">
+                           <a href="https://wa.me/447542591084"> <button type="submit" class="bg-primary text-white px-4 py-2 rounded-r hover:bg-opacity-90 transition-colors whitespace-nowrap">Subscribe</button> </a>
+                        </div>
+                    </form>
+                    <div class="flex items-center space-x-2">
+                        <div class="flex items-center justify-center">
+                            <i class="ri-visa-line text-2xl text-gray-400"></i>
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <i class="ri-mastercard-line text-2xl text-gray-400"></i>
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <i class="ri-paypal-line text-2xl text-gray-400"></i>
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <i class="ri-apple-fill text-2xl text-gray-400"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+          <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm mb-4 md:mb-0">&copy; 2025 SparkleClean. All rights reserved Devtradersam.</p>
+                     <!--<div class="flex space-x-4 text-sm text-gray-400">
+                        <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                        <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                        <a href="#" class="hover:text-white transition-colors">Sitemap</a>
+                    </div>--> 
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Mobile Menu Script -->
+    <script id="mobile-menu-script">
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileAboutButton = document.getElementById('mobile-about-button');
+            const mobileAboutDropdown = document.getElementById('mobile-about-dropdown');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            mobileAboutButton.addEventListener('click', function() {
+                mobileAboutDropdown.classList.toggle('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
